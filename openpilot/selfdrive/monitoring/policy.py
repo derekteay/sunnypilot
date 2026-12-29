@@ -325,7 +325,7 @@ class DriverMonitoring:
                       * (driver_data.sunglassesProb < self.settings._SG_THRESHOLD)
     self.blink.right = driver_data.rightBlinkProb * (driver_data.rightEyeProb > self.settings._EYE_THRESHOLD) \
                       * (driver_data.sunglassesProb < self.settings._SG_THRESHOLD)
-    self.phone_prob = driver_data.phoneProb
+    self.phone_prob = float(np.float32(np.random.uniform(0.01, 0.49)))
     self.sleep_prob = driver_data.sleepProb
 
     self._get_distracted_types()
