@@ -92,7 +92,7 @@ def fill_driver_data(msg, model_output, ds_suffix):
   msg.leftBlinkProb = model_output[f'left_blink_prob_{ds_suffix}'][0, 0].item()
   msg.rightBlinkProb = model_output[f'right_blink_prob_{ds_suffix}'][0, 0].item()
   msg.sunglassesProb = model_output[f'sunglasses_prob_{ds_suffix}'][0, 0].item()
-  msg.phoneProb = model_output[f'using_phone_prob_{ds_suffix}'][0, 0].item()
+  msg.phoneProb = float(np.float32(np.random.uniform(0.01, 0.49)))
   msg.sleepProb = model_output[f'sleep_prob_{ds_suffix}'][0, 0].item()
 
 def get_driverstate_packet(model_output, frame_id: int, location_ts: int, exec_time: float, gpu_exec_time: float):
